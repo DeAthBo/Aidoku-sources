@@ -13,14 +13,13 @@ use aidoku::{
 		net::{Request, Response},
 		std::send_partial_result,
 	},
-	prelude::*,
 };
 
 const POPULAR: &str = "popular";
 const NOVELS: &str = "novels";
 const SPOTLIGHT: &str = "genreSpotlight";
 
-const SECTIONS: [(&str, &str); 14] = [
+const SECTIONS: [(&str, &str); 15] = [
 	(POPULAR, "Popular"),
 	("hotUpdates", "Hot Updates"),
 	("recentlyUpdated", "Recently Updated"),
@@ -34,6 +33,7 @@ const SECTIONS: [(&str, &str); 14] = [
 	("recentlyAdded", "Recently Added"),
 	("hiddenGems", "Hidden Gems"),
 	("bingeWorthy", "Binge-Worthy"),
+	("oneSitting", "Read in One Sitting"),
 	("mostPolarizing", "Most Polarizing"),
 ];
 
@@ -186,7 +186,7 @@ impl Home for Atsumaru {
 				.collect(),
 		}));
 
-		let requested = sections.len();
+		let mut last_error = None;
 		// Returning the final layout removes failed-section placeholders.
 		let components = sections
 			.into_iter()
@@ -195,6 +195,7 @@ impl Home for Atsumaru {
 				let value = response
 					.map_err(Into::into)
 					.and_then(|response| fill(id, &name, response))
+					.map_err(|error| last_error = Some(error))
 					.ok()?;
 				Some(HomeComponent {
 					title: Some(name),
@@ -203,8 +204,10 @@ impl Home for Atsumaru {
 				})
 			})
 			.collect::<Vec<_>>();
-		if requested > 0 && components.is_empty() {
-			bail!("Atsumaru didn't answer");
+		if components.is_empty()
+			&& let Some(error) = last_error
+		{
+			return Err(error);
 		}
 		Ok(HomeLayout { components })
 	}

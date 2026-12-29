@@ -63,16 +63,7 @@ fn static_path(path: &str) -> &str {
 	path.strip_prefix("static/").unwrap_or(path)
 }
 
-// Every cover size has a webp copy beside the avif one.
-pub fn cover_url(path: &str) -> String {
-	let path = static_path(path);
-	match path.strip_suffix(".avif") {
-		Some(stem) => format!("{CDN_URL}/{stem}.webp"),
-		None => format!("{CDN_URL}/{path}"),
-	}
-}
-
-pub fn page_url(path: &str) -> String {
+pub fn cdn_url(path: &str) -> String {
 	format!("{CDN_URL}/{}", static_path(path))
 }
 
@@ -146,7 +137,7 @@ pub fn viewer(kind: Option<&str>, medium: Option<&str>) -> Viewer {
 	}
 	match kind {
 		Some("Manga") => Viewer::RightToLeft,
-		Some("Manwha" | "Manhwa" | "Manhua") => Viewer::Webtoon,
+		Some("Manhwa" | "Manhua") => Viewer::Webtoon,
 		_ => Viewer::Unknown,
 	}
 }
@@ -255,7 +246,6 @@ pub fn feed_allows(kind: Option<&str>, medium: Option<&str>, types: &[String]) -
 	if is_novel(medium) {
 		allows(types, "Novel")
 	} else {
-		// Home feeds corrected the spelling used by existing type preferences.
-		kind.is_some_and(|kind| allows(types, if kind == "Manhwa" { "Manwha" } else { kind }))
+		kind.is_some_and(|kind| allows(types, kind))
 	}
 }

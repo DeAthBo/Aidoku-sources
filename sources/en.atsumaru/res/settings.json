@@ -10,7 +10,7 @@
 				"title": "Content Types",
 				"values": [
 					"Manga",
-					"Manwha",
+					"Manhwa",
 					"Manhua",
 					"OEL",
 					"Other",
@@ -26,7 +26,7 @@
 				],
 				"default": [
 					"Manga",
-					"Manwha",
+					"Manhwa",
 					"Manhua",
 					"OEL",
 					"Other",
@@ -239,6 +239,7 @@
 					"recentlyAdded",
 					"hiddenGems",
 					"bingeWorthy",
+					"oneSitting",
 					"mostPolarizing"
 				],
 				"titles": [
@@ -255,6 +256,7 @@
 					"Recently Added",
 					"Hidden Gems",
 					"Binge-Worthy",
+					"Read in One Sitting",
 					"Most Polarizing"
 				],
 				"default": [
@@ -271,6 +273,7 @@
 					"recentlyAdded",
 					"hiddenGems",
 					"bingeWorthy",
+					"oneSitting",
 					"mostPolarizing"
 				],
 				"refreshes": [

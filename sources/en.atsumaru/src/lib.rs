@@ -19,7 +19,7 @@ use aidoku::{
 };
 use api::{API_URL, CARD_FIELDS, SearchParams, USER_AGENT, get, lookup_url, parse, request};
 use core::cell::RefCell;
-use helpers::{NOVEL_PREFIX, arrange_chapters, is_novel, manga_id, page_url, parse_link};
+use helpers::{NOVEL_PREFIX, arrange_chapters, cdn_url, is_novel, manga_id, parse_link};
 use models::{
 	ChaptersResponse, MangaPage, NovelResponse, PageResponse, ReadResponse, SearchResponse,
 };
@@ -235,7 +235,7 @@ impl Source for Atsumaru {
 				if read.is_promo() {
 					Request::head(format!("{API_URL}/android/download"))?
 						.header("Cache-Control", "no-cache")
-						.header("User-Agent", USER_AGENT)
+						.header("User-Agent", &USER_AGENT)
 						.send()?;
 					read = get::<ReadResponse>(&url)?.read_chapter;
 					if read.is_promo() {
@@ -259,7 +259,7 @@ impl Source for Atsumaru {
 		Ok(images
 			.iter()
 			.map(|image| Page {
-				content: PageContent::url(page_url(image)),
+				content: PageContent::url(cdn_url(image)),
 				..Default::default()
 			})
 			.collect())
